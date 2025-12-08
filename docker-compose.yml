@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: timesheet-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: Root123!
+      MYSQL_DATABASE: timesheetdb
+      MYSQL_USER: user
+      MYSQL_PASSWORD: User123!
+    volumes:
+      - timesheetvol:/var/lib/mysql
+    ports:
+      - "3307:3306"
+
+  timesheet:
+    image: timesheet-abdelazizslim-4twin4
+    container_name: timesheet-app
+    restart: always
+    ports:
+      - "8086:8081"
+    depends_on:
+      - mysql
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/timesheetdb
+      SPRING_DATASOURCE_USERNAME: user1
+      SPRING_DATASOURCE_PASSWORD: User123!
+
+volumes:
+  timesheetvol:
