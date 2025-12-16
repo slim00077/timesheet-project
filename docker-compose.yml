@@ -25,7 +25,7 @@ services:
       - mysql
     environment:
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/timesheetdb
-      SPRING_DATASOURCE_USERNAME: user1
+      SPRING_DATASOURCE_USERNAME: user
       SPRING_DATASOURCE_PASSWORD: User123!
 
 volumes:
